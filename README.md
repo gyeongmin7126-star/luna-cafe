@@ -2,6 +2,8 @@
 
 메뉴를 둘러보고, 장바구니에 담아 주문하는 카페 주문 웹앱입니다. (Next.js App Router)
 
+- 배포 URL: https://luna-cafe-tan.vercel.app
+
 ## 페이지 구성
 
 | 경로 | 설명 |
