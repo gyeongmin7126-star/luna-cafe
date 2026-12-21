@@ -1,25 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import CartProvider from '@/components/CartProvider';
+import Header from '@/components/Header';
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata = {
-  title: "루나 카페 메뉴판",
-  description: "React 실습",
+  title: "루나 카페",
+  description: "루나 카페 메뉴 주문 웹앱",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="ko">
+      <body>
+        <CartProvider>
+          <Header />
+          {children}
+        </CartProvider>
+      </body>
     </html>
   );
 }

@@ -1,13 +1,13 @@
 'use client';
 
-export default function OrderButton({ name, soldOut = false }) {
-  function handleClick() {
-    alert(`${name} 주문이 접수되었습니다!`);
-  }
+import { useCart } from '@/components/CartProvider';
+
+export default function OrderButton({ menu }) {
+  const { addItem } = useCart();
 
   return (
-    <button className="order-btn" onClick={handleClick} disabled={soldOut}>
-      {soldOut ? '품절' : '주문하기'}
+    <button className="order-btn" onClick={() => addItem(menu)} disabled={menu.soldOut}>
+      {menu.soldOut ? '품절' : '담기'}
     </button>
   );
 }
